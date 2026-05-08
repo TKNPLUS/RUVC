@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=Shift_JIS">
+<TITLE>RUVC Ɩƭ</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+function noAct(msg){ alert(msg); location.href='main.html'; return false; }
+document.oncontextmenu=function(){ alert('Eد͋֎~Ă܂Bΰт֖߂܂B'); location.href='main.html'; return false; };
+document.onkeydown=function(e){
+ e=e||window.event; var k=e.keyCode;
+ if(k==116){ alert('۰ނ͋֎~Ă܂Bΰт֖߂܂B'); location.href='main.html'; return false; }
+ if(k==8 && !/INPUT|TEXTAREA/.test((e.srcElement||e.target).tagName)){ alert('߂݂͋֎~Ă܂BƎ߂gpĂB'); location.href='main.html'; return false; }
+};
+</SCRIPT>
+</HEAD>
+<FRAMESET ROWS="*,92" BORDER="6" FRAMESPACING="0" FRAMEBORDER="1" ONUNLOAD="alert('߂/iނ͋֎~łBΰщʂ֑Jڂ܂B')">
+  <FRAMESET COLS="*,182" BORDER="6" FRAMESPACING="0" FRAMEBORDER="1">
+    <FRAME SRC="main.html" NAME="main" NORESIZE>
+    <FRAME SRC="menu.html" NAME="menu" NORESIZE SCROLLING="AUTO">
+  </FRAMESET>
+  <FRAME SRC="shortcuts.html" NAME="shortcuts" NORESIZE SCROLLING="NO">
+  <NOFRAMES>
+    <BODY BGCOLOR="#FF0000"><FONT FACE="lr ,MS Mincho" SIZE="2">ڰёΉ׳ނŊJĂB</FONT></BODY>
+  </NOFRAMES>
+</FRAMESET>
+</HTML>
