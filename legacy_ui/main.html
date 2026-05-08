@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=Shift_JIS">
+<TITLE>RUVC ΰ</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+var tm; function resetTimer(){ clearTimeout(tm); tm=setTimeout(function(){ alert('莞ԑ삪ȂѱĂ܂B'); location.href='timeout.html'; }, 60000); }
+function forbid(m){ alert(m+'͋֎~łBΰщʂ֑Jڂ܂B'); location.href='main.html'; return false; }
+document.oncontextmenu=function(){ return forbid('Eد'); };
+document.onkeydown=function(e){ e=e||window.event; var k=e.keyCode;
+ if(k==116) return forbid('۰');
+ if(k==112){ alert('߂͖ł\nNullReferenceException: HELP_ID is null'); return false; }
+ if(k==113){ document.forms['f'].q.focus(); return false; }
+ if(k==114){ document.forms['f'].submit(); return false; }
+ if(k==115){ alert('XVmF'); return false; }
+ if(k==119){ history.back(); return false; }
+};
+function pop(u){ if(confirm('ʉʂJ܂B낵łB')) window.open(u,'pop','width=330,height=220,menubar=no,toolbar=no,location=no,status=no'); return false; }
+function chk(){
+ var f=document.forms['f'];
+ if(!/^[-0-9A-Za-z ]+$/.test(f.q.value)){ alert('ʹװ: p/pp݂̂łB\njava.lang.IllegalArgumentException: INVALID_ZENHAN_MIX at RUVCForm.validate(RUVCForm.java:256)\n͓eS܂B'); f.reset(); f.q.focus(); return false; }
+ if(!/^[0-9]{3}-[0-9]{4}$/.test(f.zip.value)){ alert('X֔ԍ`װłBS܂B'); f.reset(); return false; }
+ return confirm('o^܂B낵łB') && confirm('{ɂ낵łB');
+}
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="#C0C0C0" TEXT="#000000" LINK="#0000FF" VLINK="#800080" ALINK="#FF0000" TOPMARGIN="2" LEFTMARGIN="2" MARGINWIDTH="2" MARGINHEIGHT="2" ONLOAD="resetTimer()" ONMOUSEMOVE="resetTimer()" ONKEYDOWN="resetTimer()">
+<FONT FACE="lr ,MS Mincho" SIZE="1">
+<TABLE BORDER="5" CELLPADDING="1" CELLSPACING="0" WIDTH="100%" BGCOLOR="#FFFFCC">
+<TR><TD BGCOLOR="#FF0000"><FONT COLOR="#FFFFFF"><B>RUVC رUTAU޲ݼެ Ɩΰ</B></FONT></TD><TD ALIGN="RIGHT"><INPUT TYPE="BUTTON" VALUE="Ǝ" ONCLICK="history.back()"><INPUT TYPE="BUTTON" VALUE="ΰ" ONCLICK="location.href='main.html'"><INPUT TYPE="BUTTON" VALUE="I" ONCLICK="if(confirm('I܂')) location.href='timeout.html'"></TD></TR>
+</TABLE>
+<FORM NAME="f" METHOD="POST" ACTION="result.html" ONSUBMIT="return chk()">
+<TABLE BORDER="3" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BGCOLOR="#FFFFFF">
+<TR BGCOLOR="#0000FF"><TH><FONT COLOR="#FFFFFF" SIZE="1"></FONT></TH><TH><FONT COLOR="#FFFFFF" SIZE="1"></FONT></TH><TH><FONT COLOR="#FFFFFF" SIZE="1">׋敪</FONT></TH></TR>
+<TR><TD><A NAME="voice">(p)</A></TD><TD><INPUT TYPE="TEXT" NAME="q" SIZE="18" MAXLENGTH="18" VALUE="ý01"></TD><TD><INPUT TYPE="CHECKBOX" NAME="c01" VALUE="1">-b<INPUT TYPE="CHECKBOX" NAME="c02" VALUE="1">-<INPUT TYPE="CHECKBOX" NAME="c03" VALUE="1">-</TD></TR>
+<TR BGCOLOR="#FFCCCC"><TD>X֔ԍ</TD><TD><INPUT TYPE="TEXT" NAME="zip" SIZE="8" MAXLENGTH="8" VALUE="100-0001"><INPUT TYPE="BUTTON" VALUE="" ONCLICK="pop('zip.html')"></TD><TD><INPUT TYPE="CHECKBOX" NAME="z_a">s<INPUT TYPE="CHECKBOX" NAME="z_b">{<INPUT TYPE="CHECKBOX" NAME="z_c"><INPUT TYPE="CHECKBOX" NAME="z_d"></TD></TR>
+<TR BGCOLOR="#CCFF00"><TD><A NAME="calendar"></A></TD><TD><INPUT TYPE="TEXT" NAME="ymd" SIZE="10" VALUE="2026/05/08"><INPUT TYPE="BUTTON" VALUE="" ONCLICK="pop('calendar.html')"></TD><TD><INPUT TYPE="RADIO" NAME="day" CHECKED>cƓ<INPUT TYPE="RADIO" NAME="day"></TD></TR>
+<TR BGCOLOR="#00FFFF"><TD><A NAME="preset">ؾ</A></TD><TD><SELECT NAME="preset"><OPTION>--I--<OPTION>ސ<OPTION>db<OPTION></SELECT></TD><TD><SELECT NAME="rank" SIZE="1"><OPTION><OPTION><OPTION><OPTION>}</SELECT></TD></TR>
+<TR><TD><A NAME="config"></A></TD><TD COLSPAN="2"><INPUT TYPE="CHECKBOX">[][ϊ][][񓯊][ۑ]<INPUT TYPE="CHECKBOX">[^][WAV][Œ][8bit]<INPUT TYPE="CHECKBOX">[x][][]</TD></TR>
+<TR BGCOLOR="#FFFF00"><TD>s</TD><TD><INPUT TYPE="SUBMIT" VALUE="o^"><INPUT TYPE="RESET" VALUE="S"><INPUT TYPE="BUTTON" VALUE="" ONCLICK="history.back()"></TD><TD><FONT COLOR="#FF0000">н</FONT></TD></TR>
+</TABLE>
+</FORM>
+<HR SIZE="1">
+<A NAME="list"></A><B><FONT COLOR="#FF0000">(o)</FONT></B>
+<TABLE BORDER="2" CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BGCOLOR="#FFFFFF">
+<TR BGCOLOR="#000000"><TH><FONT COLOR="#FFFFFF" SIZE="1">ID</FONT></TH><TH><FONT COLOR="#FFFFFF" SIZE="1">NAME</FONT></TH><TH><FONT COLOR="#FFFFFF" SIZE="1">STATUS</FONT></TH><TH><FONT COLOR="#FFFFFF" SIZE="1">RAW</FONT></TH></TR>
+<TR><TD>0001</TD><TD>ý޲</TD><TD><FONT COLOR="#00FF00">OK</FONT></TD><TD>{"latency":12,"engine":"utau","warn":null}</TD></TR>
+<TR BGCOLOR="#FF00FF"><TD>0002</TD><TD>װ</TD><TD><FONT COLOR="#FFFF00">WARN</FONT></TD><TD>SQLException: ORA-00942 table or view does not exist</TD></TR>
+<TR><TD>0003</TD><TD>ݒ</TD><TD><FONT COLOR="#FF0000">NG</FONT></TD><TD>NullPointerException at jp.ruvc.LegacyMenu.doPost(LegacyMenu.java:88)</TD></TR>
+</TABLE>
+<A NAME="log"></A><PRE><FONT SIZE="1">[2026-05-08 00:00:00] DEBUG FORM_DUMP q=ý01 zip=100-0001 ymd=2026/05/08
+[2026-05-08 00:00:01] ERROR stack trace is intentionally visible for operator.</FONT></PRE>
+<A NAME="error"></A><FONT COLOR="#FF0000">ERR_CODE=RUVC-500 / java.lang.ArrayIndexOutOfBoundsException: Index 99 out of bounds</FONT>
+</FONT>
+</BODY>
+</HTML>
